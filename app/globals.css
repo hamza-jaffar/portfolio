@@ -12,6 +12,7 @@
   --muted-strong: #49463e;
   --accent: #b19a4e;
   --accent-deep: #8e7834;
+  --snake-color: #806c32;
   --accent-wash: #f2e7ba;
   --border: #c0a857;
   --border-soft: #e8dfc7;
@@ -32,6 +33,7 @@
   --muted-strong: #ddd6c2;
   --accent: #d3bb6e;
   --accent-deep: #e6d18b;
+  --snake-color: var(--accent-deep);
   --accent-wash: #48412a;
   --border: #8c7840;
   --border-soft: #454236;
@@ -142,7 +144,7 @@ body::after {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.36;
+  opacity: 0.42;
 }
 
 .cursor-companion[data-visible="true"] {

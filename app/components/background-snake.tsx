@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 
 type Point = { x: number; y: number };
 
-const BONE_COUNT = 58;
-const BONE_SPACING = 7.5;
+const BONE_COUNT = 68;
+const BONE_SPACING = 7;
 
 export default function BackgroundSnake() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -35,6 +35,8 @@ export default function BackgroundSnake() {
     let heading = Math.PI;
     let targetX = width * 0.28;
     let targetY = height * 0.28;
+    let pointerX = headX;
+    let pointerY = headY;
     let followingPointer = false;
     let nextWanderAt = 0;
     let frame = 0;
@@ -67,7 +69,12 @@ export default function BackgroundSnake() {
     }
 
     function moveSnake(now: number) {
-      if (!followingPointer && now >= nextWanderAt) {
+      if (followingPointer) {
+        const orbitAngle = now * 0.0011;
+        const orbitRadius = 44 + Math.sin(now * 0.0008) * 6;
+        targetX = pointerX + Math.cos(orbitAngle) * orbitRadius;
+        targetY = pointerY + Math.sin(orbitAngle) * orbitRadius * 0.82;
+      } else if (now >= nextWanderAt) {
         chooseWanderTarget(now);
       }
 
@@ -175,6 +182,23 @@ export default function BackgroundSnake() {
 
     function drawSkeleton(color: string, now: number) {
       context.clearRect(0, 0, width, height);
+      const renderBones = bones.map((bone, index) => {
+        if (index === 0) {
+          return bone;
+        }
+
+        const before = bones[Math.max(0, index - 1)];
+        const after = bones[Math.min(bones.length - 1, index + 1)];
+        const tangentX = after.x - before.x;
+        const tangentY = after.y - before.y;
+        const length = Math.hypot(tangentX, tangentY) || 1;
+        const sway = Math.sin(now * 0.0018 - index * 0.16) * Math.min(1, index / 9) * 18;
+
+        return {
+          x: bone.x - (tangentY / length) * sway,
+          y: bone.y + (tangentX / length) * sway,
+        };
+      });
 
       context.save();
       context.strokeStyle = color;
@@ -183,9 +207,9 @@ export default function BackgroundSnake() {
       context.shadowColor = color;
       context.shadowBlur = 24;
       context.beginPath();
-      context.moveTo(bones[0].x, bones[0].y);
-      for (let index = 1; index < bones.length; index += 1) {
-        context.lineTo(bones[index].x, bones[index].y);
+      context.moveTo(renderBones[0].x, renderBones[0].y);
+      for (let index = 1; index < renderBones.length; index += 1) {
+        context.lineTo(renderBones[index].x, renderBones[index].y);
       }
       context.stroke();
       context.restore();
@@ -199,20 +223,21 @@ export default function BackgroundSnake() {
       context.shadowBlur = 7;
 
       context.beginPath();
-      context.moveTo(bones[0].x, bones[0].y);
-      for (let index = 1; index < bones.length; index += 1) {
-        context.lineTo(bones[index].x, bones[index].y);
+      context.moveTo(renderBones[0].x, renderBones[0].y);
+      for (let index = 1; index < renderBones.length; index += 1) {
+        context.lineTo(renderBones[index].x, renderBones[index].y);
       }
       context.lineWidth = 1.2;
       context.stroke();
 
       for (let index = 2; index < bones.length - 1; index += 1) {
-        const bone = bones[index];
-        const before = bones[index - 1];
-        const after = bones[index + 1];
+        const bone = renderBones[index];
+        const before = renderBones[index - 1];
+        const after = renderBones[index + 1];
         const angle = Math.atan2(after.y - before.y, after.x - before.x);
         const taper = 1 - index / bones.length;
-        const ribLength = 4 + taper * 22;
+        const ribLength = 5 + taper * 25;
+        const ribSweep = 7 + taper * 8;
 
         context.save();
         context.translate(bone.x, bone.y);
@@ -221,8 +246,21 @@ export default function BackgroundSnake() {
 
         for (const side of [-1, 1]) {
           context.beginPath();
-          context.moveTo(1, side * 0.5);
-          context.quadraticCurveTo(-3, side * (ribLength * 0.58), -14, side * ribLength);
+          context.moveTo(2, side * 0.5);
+          context.bezierCurveTo(
+            1,
+            side * (ribLength * 0.42),
+            -ribSweep * 0.3,
+            side * ribLength,
+            -ribSweep,
+            side * (ribLength * 0.92),
+          );
+          context.quadraticCurveTo(
+            -ribSweep * 1.3,
+            side * (ribLength * 0.82),
+            -ribSweep,
+            side * (ribLength * 0.64),
+          );
           context.stroke();
 
           context.save();
@@ -230,12 +268,23 @@ export default function BackgroundSnake() {
           context.lineWidth = 0.65;
           context.beginPath();
           context.moveTo(0, side * 1.1);
-          context.quadraticCurveTo(-5, side * (ribLength * 0.52), -12, side * (ribLength * 0.88));
+          context.quadraticCurveTo(
+            -ribSweep * 0.35,
+            side * (ribLength * 0.45),
+            -ribSweep * 0.9,
+            side * (ribLength * 0.78),
+          );
           context.stroke();
           context.restore();
 
           context.beginPath();
-          context.arc(-14, side * ribLength, 1.05 * (0.45 + taper), 0, Math.PI * 2);
+          context.arc(
+            -ribSweep,
+            side * (ribLength * 0.92),
+            1.05 * (0.45 + taper),
+            0,
+            Math.PI * 2,
+          );
           context.fill();
         }
 
@@ -260,8 +309,8 @@ export default function BackgroundSnake() {
       }
 
       for (let index = 7; index < bones.length - 3; index += 12) {
-        const bone = bones[index];
-        const after = bones[index + 1];
+        const bone = renderBones[index];
+        const after = renderBones[index + 1];
         const angle = Math.atan2(after.y - bone.y, after.x - bone.x);
         context.save();
         context.translate(bone.x, bone.y);
@@ -273,7 +322,7 @@ export default function BackgroundSnake() {
       }
 
       for (let index = 6; index < bones.length - 4; index += 9) {
-        const bone = bones[index];
+        const bone = renderBones[index];
         const pulse = (Math.sin(now * 0.002 + index) + 1) / 2;
         context.save();
         context.globalAlpha = 0.24 + pulse * 0.42;
@@ -296,7 +345,7 @@ export default function BackgroundSnake() {
       if (styleFrame++ % 30 === 0) {
         color =
           getComputedStyle(document.documentElement)
-            .getPropertyValue("--accent-deep")
+            .getPropertyValue("--snake-color")
             .trim() || color;
       }
 
@@ -316,8 +365,8 @@ export default function BackgroundSnake() {
       }
 
       followingPointer = true;
-      targetX = event.clientX;
-      targetY = event.clientY;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
     }
 
     function releasePointer() {
