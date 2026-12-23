@@ -2,10 +2,10 @@ import Image from "next/image";
 import { CalendarDays, Mail, MapPin, Phone } from "lucide-react";
 
 const details = [
-  { icon: Phone, label: "Phone", value: "+91 786XX XX740" },
-  { icon: Mail, label: "Email", value: "hello@example.com" },
-  { icon: MapPin, label: "Location", value: "Surat, Gujarat" },
-  { icon: CalendarDays, label: "Birthday", value: "12 Nov, 2003" },
+  { icon: Phone, label: "Phone", value: "+92 3466624947" },
+  { icon: Mail, label: "Email", value: "hamzajaffer231006@gmail.com" },
+  { icon: MapPin, label: "Location", value: "Sialkot, Punjab" },
+  { icon: CalendarDays, label: "Birthday", value: "23 Oct, 2006" },
 ];
 
 export default function InfoSideBar() {
@@ -13,27 +13,25 @@ export default function InfoSideBar() {
     <aside className="profile-card" aria-label="Profile information">
       <Image
         className="profile-avatar"
-        src="/avatar.svg"
+        src="/assets/me.jpg"
         alt="Illustrated portrait"
         width={112}
         height={112}
         priority
       />
-      <h2>Vishal K. Bhingradiya</h2>
-      <p className="profile-role">MERN + Flutter Dev.</p>
+      <h2>Hamza Jaffar</h2>
+      <p className="profile-role">Full Stack Web Developer</p>
 
       <div className="social-links" aria-label="Social profiles">
-        <a href="#contact" aria-label="Instagram">
-          <span className="social-instagram">◎</span>
-        </a>
-        <a href="#contact" aria-label="LinkedIn">
+        <a
+          href="https://www.linkedin.com/in/hamza-jaffar-0a249834a/"
+          target="__blank"
+          aria-label="LinkedIn"
+        >
           <span className="social-linkedin">in</span>
         </a>
-        <a href="#contact" aria-label="GitHub">
+        <a href="https://github.com/hamza-jaffar" aria-label="GitHub">
           <span className="social-github">GH</span>
-        </a>
-        <a href="#contact" aria-label="Behance">
-          <span className="social-behance">Bē</span>
         </a>
       </div>
 
@@ -51,7 +49,13 @@ export default function InfoSideBar() {
         ))}
       </dl>
 
-      <a className="resume-button" href="#contact">
+      <a
+        className="resume-button"
+        href="/assets/resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="View and download Hamza Jaffar's resume"
+      >
         View Resume
       </a>
     </aside>
