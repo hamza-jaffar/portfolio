@@ -16,6 +16,9 @@
   --border: #c0a857;
   --border-soft: #e8dfc7;
   --shadow: 0 18px 50px rgb(73 58 16 / 8%);
+  --ambient-cyan: rgb(75 161 188 / 32%);
+  --ambient-violet: rgb(150 125 198 / 26%);
+  --ambient-coral: rgb(205 136 106 / 21%);
 }
 
 :root[data-theme="dark"] {
@@ -33,6 +36,9 @@
   --border: #8c7840;
   --border-soft: #454236;
   --shadow: 0 18px 50px rgb(0 0 0 / 24%);
+  --ambient-cyan: rgb(29 111 134 / 28%);
+  --ambient-violet: rgb(99 67 145 / 24%);
+  --ambient-coral: rgb(137 76 57 / 20%);
 }
 
 @theme inline {
@@ -53,14 +59,149 @@ html {
 }
 
 body {
+  position: relative;
   min-height: 100vh;
   margin: 0;
   background:
+    radial-gradient(ellipse at 0% 48%, var(--ambient-cyan), transparent 33%),
+    radial-gradient(ellipse at 100% 32%, var(--ambient-violet), transparent 34%),
+    radial-gradient(ellipse at 52% 100%, var(--ambient-coral), transparent 42%),
     radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 45%), transparent 58%),
     var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   transition: background-color 180ms ease, color 180ms ease;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse at 14% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 34%),
+    radial-gradient(ellipse at 86% 76%, color-mix(in srgb, var(--accent-deep) 13%, transparent), transparent 36%),
+    radial-gradient(ellipse at 74% 14%, var(--ambient-cyan), transparent 31%),
+    radial-gradient(ellipse at 22% 86%, var(--ambient-violet), transparent 34%),
+    linear-gradient(color-mix(in srgb, var(--border-soft) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border-soft) 18%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 48px 48px, 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 88%);
+  animation: ambient-drift 32s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--accent) 52%, transparent) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 46%, var(--ambient-cyan), transparent 34%),
+    radial-gradient(ellipse at 88% 28%, var(--ambient-violet), transparent 38%),
+    radial-gradient(ellipse at 56% 94%, var(--ambient-coral), transparent 34%);
+  background-size: 28px 28px, auto, auto, auto;
+  background-position: 0 0, center, center, center;
+  mask-image: radial-gradient(ellipse at center, transparent 28%, #000 100%);
+  opacity: 0.86;
+  animation: dust-drift 42s linear infinite;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+  }
+}
+
+@keyframes dust-drift {
+  to {
+    background-position: 28px 28px, center;
+  }
+}
+
+.cursor-companion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) translate(-50%, -50%);
+  transition: opacity 180ms ease;
+}
+
+.background-snake {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.36;
+}
+
+.cursor-companion[data-visible="true"] {
+  opacity: 1;
+}
+
+.cursor-companion__halo,
+.cursor-companion__orbit,
+.cursor-companion__core,
+.cursor-companion__satellite {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.cursor-companion__halo {
+  inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent-wash) 24%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 22%, transparent);
+  animation: companion-breathe 3s ease-in-out infinite;
+}
+
+.cursor-companion__orbit {
+  inset: 1px;
+  border: 1px dashed color-mix(in srgb, var(--accent-deep) 62%, transparent);
+  animation: companion-orbit 8s linear infinite;
+}
+
+.cursor-companion__satellite {
+  top: 5px;
+  left: 5px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-deep);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.cursor-companion__core {
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-deep);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 85%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes companion-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes companion-breathe {
+  50% {
+    transform: scale(0.84);
+    opacity: 0.56;
+  }
 }
 
 button,
@@ -81,6 +222,8 @@ textarea:focus-visible {
 }
 
 .site-shell {
+  position: relative;
+  z-index: 1;
   width: min(1220px, calc(100% - 64px));
   min-height: 100vh;
   margin-inline: auto;
@@ -1668,11 +1811,19 @@ textarea:focus-visible {
   }
 }
 
+@media (pointer: coarse) {
+  .cursor-companion {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

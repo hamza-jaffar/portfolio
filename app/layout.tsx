@@ -6,6 +6,8 @@ import ThemeToggle from "./components/theme-toggle";
 import InfoSideBar from "./components/info-side-bar";
 import Content from "./components/content";
 import Navigator from "./components/navigator";
+import CursorCompanion from "./components/cursor-companion";
+import BackgroundSnake from "./components/background-snake";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,6 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <BackgroundSnake />
+        <CursorCompanion />
         <div className="site-shell">
           <header className="site-header">
             <Link className="wordmark" href="/" aria-label="Portfolio home">
