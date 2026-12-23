@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="site-shell">
           <header className="site-header">
             <Link className="wordmark" href="/" aria-label="Portfolio home">
-              PORTFOLIO
+              Hamza Jaffar
             </Link>
             <ThemeToggle />
           </header>

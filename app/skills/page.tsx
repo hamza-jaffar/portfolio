@@ -1,53 +1,106 @@
+import Image from "next/image";
+import { BrainCircuit, Network, type LucideIcon } from "lucide-react";
+
+type Skill = {
+  name: string;
+  logo?: string;
+  Icon?: LucideIcon;
+  monochrome?: boolean;
+};
+
+type SkillGroup = {
+  title: string;
+  skills: Skill[];
+};
+
 const skillGroups = [
   {
-    title: "Development",
+    title: "Frontend Development",
     skills: [
-      { name: "Flutter", mark: "F", color: "#48b7e8" },
-      { name: "Android", mark: "A", color: "#43bf78" },
-      { name: "Firebase", mark: "FB", color: "#f7a922" },
-      { name: "Node.js", mark: "N", color: "#6da84f" },
-      { name: "React", mark: "R", color: "#28b9d1" },
-      { name: "Express", mark: "EX", color: "#444444" },
-      { name: "MongoDB", mark: "M", color: "#55a94d" },
-      { name: "MySQL", mark: "SQL", color: "#3979a6" },
-      { name: "Tailwind CSS", mark: "TW", color: "#30b6c7" },
-      { name: "Bootstrap", mark: "B", color: "#8052c5" },
-      { name: "Java", mark: "J", color: "#e68735" },
-      { name: "C++", mark: "C++", color: "#3d74ac" },
+      { name: "React", logo: "react" },
+      { name: "Next.js", logo: "nextjs", monochrome: true },
+      { name: "JavaScript", logo: "javascript" },
+      { name: "TypeScript", logo: "typescript" },
+      { name: "HTML5", logo: "html5" },
+      { name: "CSS3", logo: "css3" },
+      { name: "Tailwind CSS", logo: "tailwindcss" },
     ],
   },
   {
-    title: "Tools & Software",
+    title: "Backend Development",
     skills: [
-      { name: "Figma", mark: "F", color: "#e45d77" },
-      { name: "CorelDRAW", mark: "CD", color: "#46a35c" },
-      { name: "Tableau", mark: "T", color: "#55a7ca" },
-      { name: "Shopify", mark: "S", color: "#74a849" },
-      { name: "WordPress", mark: "W", color: "#4b647b" },
-      { name: "GitHub", mark: "GH", color: "#27272a" },
-      { name: "Power BI", mark: "BI", color: "#d8a726" },
-      { name: "Docker", mark: "D", color: "#3699c7" },
+      { name: "Laravel", logo: "laravel" },
+      { name: "PHP", logo: "php" },
+      { name: "Node.js", logo: "nodejs" },
+      { name: "NestJS", logo: "nestjs" },
+      { name: "Express.js", logo: "express", monochrome: true },
+      { name: "REST APIs", Icon: Network },
     ],
   },
-];
+  {
+    title: "Programming & Databases",
+    skills: [
+      { name: "Rust", logo: "rust", monochrome: true },
+      { name: "JavaScript", logo: "javascript" },
+      { name: "TypeScript", logo: "typescript" },
+      { name: "PHP", logo: "php" },
+      { name: "C++", logo: "cplusplus" },
+      { name: "MySQL", logo: "mysql" },
+      { name: "PostgreSQL", logo: "postgresql" },
+      { name: "MongoDB", logo: "mongodb" },
+      { name: "Redis", logo: "redis" },
+    ],
+  },
+  {
+    title: "Tools & Technologies",
+    skills: [
+      { name: "Git", logo: "git" },
+      { name: "GitHub", logo: "github", monochrome: true },
+      { name: "Docker", logo: "docker" },
+      { name: "Shopify", logo: "shopify", monochrome: true },
+      { name: "Figma", logo: "figma" },
+      { name: "Postman", logo: "postman" },
+      { name: "VS Code", logo: "vscode" },
+      { name: "Linux", logo: "linux" },
+    ],
+  },
+  {
+    title: "Other Technologies",
+    skills: [
+      { name: "Tauri", logo: "tauri" },
+      { name: "Flutter", logo: "flutter" },
+      { name: "AI Integration", Icon: BrainCircuit },
+    ],
+  },
+] satisfies SkillGroup[];
 
 export default function Skills() {
   return (
     <div className="portfolio-page skills-page">
       <h1 className="page-title">Skills</h1>
+
       {skillGroups.map((group) => (
         <section className="skill-group" key={group.title}>
           <h2 className="page-subtitle">{group.title}</h2>
+
           <ul className="skill-grid">
             {group.skills.map((skill) => (
               <li className="skill-item" key={skill.name}>
-                <span
-                  className="skill-mark"
-                  style={{ color: skill.color }}
-                  aria-hidden="true"
-                >
-                  {skill.mark}
+                <span className="skill-icon-frame" aria-hidden="true">
+                  {skill.logo ? (
+                    <Image
+                      src={`/assets/skills/${skill.logo}.svg`}
+                      alt=""
+                      width={28}
+                      height={28}
+                      className={`skill-icon${skill.monochrome ? " skill-icon--monochrome" : ""}`}
+                      unoptimized
+                    />
+                  ) : skill.Icon ? (
+                    <skill.Icon className="skill-icon skill-icon--lucide" size={27} strokeWidth={1.8} />
+                  ) : null}
                 </span>
+
                 <span className="skill-name">{skill.name}</span>
               </li>
             ))}

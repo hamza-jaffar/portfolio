@@ -73,7 +73,9 @@ a {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
@@ -162,7 +164,7 @@ button:focus-visible {
 
 .profile-card h2 {
   margin: 8px 0 4px;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 750;
   letter-spacing: -0.035em;
 }
@@ -174,7 +176,7 @@ button:focus-visible {
   border-radius: 5px;
   background: var(--surface-soft);
   color: var(--muted-strong);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -193,7 +195,7 @@ button:focus-visible {
   border: 1px solid var(--border-soft);
   border-radius: 4px;
   background: var(--surface);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   line-height: 1;
   text-decoration: none;
@@ -205,22 +207,19 @@ button:focus-visible {
   border-color: var(--accent);
 }
 
-.social-instagram {
-  color: #f05276;
+.social-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
 }
 
-.social-linkedin {
-  color: #2565c7;
-}
-
-.social-github {
-  color: var(--foreground);
-  font-size: 9px;
+:root[data-theme="dark"] .social-icon {
+  filter: invert(1);
 }
 
 .social-behance {
   color: #248bdb;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .profile-details {
@@ -261,10 +260,16 @@ button:focus-visible {
 }
 
 .profile-detail dd {
+  min-width: 0;
   overflow-wrap: anywhere;
   color: var(--foreground);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
+}
+
+.profile-email span {
+  display: block;
+  white-space: nowrap;
 }
 
 .resume-button {
@@ -277,7 +282,7 @@ button:focus-visible {
   border-radius: 5px;
   background: var(--accent-wash);
   color: var(--foreground);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 750;
   text-decoration: none;
   transition: background-color 150ms ease, transform 150ms ease;
@@ -291,7 +296,7 @@ button:focus-visible {
 
 .content-panel {
   min-width: 0;
-  min-height: min(560px, calc(100svh - 120px));
+  min-height: 0;
   max-height: min(76vh, 830px);
   overflow-y: auto;
   padding: clamp(22px, 3.2vw, 36px);
@@ -322,7 +327,7 @@ button:focus-visible {
 .eyebrow {
   margin: 0 0 7px;
   color: var(--accent-deep);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.13em;
 }
@@ -339,7 +344,7 @@ button:focus-visible {
 
 .intro-copy {
   color: var(--muted-strong);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -361,7 +366,7 @@ button:focus-visible {
 
 .section-heading h2 {
   margin: 0;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .section-heading-icon {
@@ -462,7 +467,7 @@ button:focus-visible {
 .timeline-item h3 {
   margin: 0 0 5px;
   color: var(--foreground);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 750;
   line-height: 1.35;
 }
@@ -472,7 +477,7 @@ button:focus-visible {
 .timeline-item p {
   margin: 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.55;
 }
 
@@ -511,13 +516,13 @@ button:focus-visible {
 }
 
 .timeline-item h3 {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .timeline-item .timeline-meta {
   margin-bottom: 6px;
   color: var(--accent-deep);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -559,13 +564,13 @@ button:focus-visible {
   display: block;
   margin-bottom: 5px;
   color: var(--accent-deep);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
 }
 
 .project-copy h3 {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .project-arrow {
@@ -579,7 +584,7 @@ button:focus-visible {
   max-width: 540px;
   margin: -2px 0 16px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -595,7 +600,7 @@ button:focus-visible {
   border-radius: 999px;
   background: var(--surface-soft);
   color: var(--muted-strong);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -613,7 +618,7 @@ button:focus-visible {
   border-radius: 6px;
   background: var(--accent-wash);
   color: var(--foreground);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 750;
   text-decoration: none;
   transition: transform 150ms ease, background-color 150ms ease;
@@ -634,7 +639,7 @@ button:focus-visible {
 .page-title {
   margin: 0 0 14px;
   color: var(--foreground);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.3;
@@ -643,7 +648,7 @@ button:focus-visible {
 .page-subtitle {
   margin: 0 0 10px;
   color: var(--foreground);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   line-height: 1.3;
 }
@@ -654,7 +659,7 @@ button:focus-visible {
 
 .home-copy {
   color: var(--muted-strong);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -681,11 +686,11 @@ button:focus-visible {
 }
 
 .home-page .service-copy h3 {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .home-page .service-copy p {
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.4;
 }
 
@@ -723,7 +728,7 @@ button:focus-visible {
 .education-card h2 {
   margin: 0;
   color: var(--muted-strong);
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.5;
 }
 
@@ -735,7 +740,7 @@ button:focus-visible {
 .education-card h2 {
   margin-bottom: 3px;
   color: var(--foreground);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 750;
 }
 
@@ -787,13 +792,18 @@ button:focus-visible {
 .experience-copy p {
   margin: 0;
   color: var(--muted-strong);
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.55;
 }
 
 .experience-copy strong {
   color: var(--foreground);
   font-weight: 750;
+}
+
+.experience-copy .experience-description {
+  margin-top: 4px;
+  color: var(--muted);
 }
 
 .portfolio-project-grid {
@@ -822,34 +832,39 @@ button:focus-visible {
   background: #e8e4df;
 }
 
-.preview-resto {
-  --preview-accent: #d38550;
-  background: #f1e4d3;
+.preview-pixora {
+  --preview-accent: #7058dc;
+  background: #e4e0ff;
 }
 
-.preview-furniture {
-  --preview-accent: #526170;
-  background: #d5d9dc;
+.preview-cms {
+  --preview-accent: #298e83;
+  background: #dcefe9;
 }
 
-.preview-learning {
-  --preview-accent: #887fc0;
-  background: #e0ddef;
+.preview-flexi {
+  --preview-accent: #73a944;
+  background: #e5efd9;
 }
 
-.preview-responsive {
-  --preview-accent: #ed8255;
-  background: #e5e6e5;
+.preview-pos {
+  --preview-accent: #df8d43;
+  background: #f5e6d3;
 }
 
-.preview-metrics {
-  --preview-accent: #187ab7;
-  background: #d7e8f4;
+.preview-redis {
+  --preview-accent: #48c991;
+  background: #dcece4;
 }
 
-.preview-wallpaper {
-  --preview-accent: #7365a6;
-  background: #e3e1ef;
+.preview-signage {
+  --preview-accent: #5479d8;
+  background: #dfe8fb;
+}
+
+.preview-interview {
+  --preview-accent: #318fa0;
+  background: #dceef0;
 }
 
 .preview-window {
@@ -891,9 +906,13 @@ button:focus-visible {
   padding: 5px 7px;
 }
 
+.preview-redis .preview-screen {
+  background: #171d23;
+}
+
 .preview-brand {
   color: var(--preview-accent);
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 850;
 }
 
@@ -910,12 +929,56 @@ button:focus-visible {
 }
 
 .preview-hero > span {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   border-radius: 2px;
   background:
     linear-gradient(145deg, transparent 40%, rgb(255 255 255 / 70%) 41% 47%, transparent 48%),
     linear-gradient(135deg, var(--preview-accent), color-mix(in srgb, var(--preview-accent) 35%, white));
+}
+
+.preview-hero > span::before,
+.preview-hero > span::after {
+  position: absolute;
+  display: block;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 2px;
+  background: rgb(255 255 255 / 35%);
+  content: "";
+}
+
+.preview-hero > span::before {
+  top: 12%;
+  right: 9%;
+  width: 36%;
+  height: 30%;
+  transform: rotate(7deg);
+}
+
+.preview-hero > span::after {
+  right: 18%;
+  bottom: 11%;
+  width: 48%;
+  height: 24%;
+  transform: rotate(-5deg);
+}
+
+.preview-redis .preview-hero {
+  background: #202a31;
+}
+
+.preview-redis .preview-hero > span {
+  background:
+    linear-gradient(transparent 25%, rgb(72 201 145 / 35%) 26% 29%, transparent 30% 52%, rgb(72 201 145 / 22%) 53% 56%, transparent 57%),
+    #11171b;
+}
+
+.preview-redis .preview-hero > span::before,
+.preview-redis .preview-hero > span::after {
+  border-color: transparent;
+  background: #48c991;
 }
 
 .preview-lines {
@@ -942,27 +1005,126 @@ button:focus-visible {
 }
 
 .preview-row i {
-  height: 7px;
-  background: #eeece8;
+  height: 10px;
+  border-top: 2px solid color-mix(in srgb, var(--preview-accent) 55%, white);
+  background: color-mix(in srgb, var(--preview-accent) 12%, white);
 }
 
 .portfolio-project-copy {
-  padding: 6px 2px 1px;
+  padding: 8px 2px 2px;
+}
+
+.project-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.project-card-heading > div {
+  min-width: 0;
 }
 
 .portfolio-project-copy h2 {
-  margin: 0 0 2px;
+  margin: 0;
   color: var(--foreground);
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 750;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
-.portfolio-project-copy p {
-  margin: 0;
+.portfolio-project-copy .project-category {
+  margin: 2px 0 0;
+  color: var(--accent-deep);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.project-status {
+  flex: none;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--accent-wash);
   color: var(--accent-deep);
   font-size: 8px;
-  font-weight: 650;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.status-completed {
+  background: color-mix(in srgb, #55a66c 17%, var(--surface));
+  color: #438752;
+}
+
+.status-planned {
+  background: var(--surface-tint);
+  color: var(--muted);
+}
+
+.portfolio-project-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 7px 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.project-tech-list {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.project-tech {
+  padding: 2px 5px;
+  border: 1px solid var(--border-soft);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--muted-strong);
+  font-size: 8px;
+  line-height: 1.3;
+}
+
+.project-links {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-github-link,
+.project-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-deep);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-live-link {
+  padding: 3px 5px;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.project-github-link:hover,
+.project-live-link:hover {
+  text-decoration: underline;
 }
 
 .skill-group + .skill-group {
@@ -975,8 +1137,8 @@ button:focus-visible {
 
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
-  gap: 9px 7px;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 11px 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -987,30 +1149,43 @@ button:focus-visible {
   min-width: 0;
   align-items: center;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
   text-align: center;
 }
 
-.skill-mark {
+.skill-icon-frame {
   display: grid;
-  width: 37px;
-  height: 35px;
+  width: 42px;
+  height: 42px;
   place-items: center;
   border: 1px solid var(--border-soft);
   border-radius: 5px;
   background: var(--surface);
   box-shadow: 0 2px 5px rgb(65 56 34 / 9%);
-  font-size: 12px;
-  font-weight: 850;
-  letter-spacing: -0.04em;
+}
+
+.skill-icon {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.skill-icon--lucide {
+  color: var(--accent-deep);
+}
+
+:root[data-theme="dark"] .skill-icon--monochrome {
+  filter: invert(1);
 }
 
 .skill-name {
   max-width: 100%;
   color: var(--foreground);
-  font-size: 7px;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
+  font-size: 10px;
+  line-height: 1.3;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .contact-form {
@@ -1021,7 +1196,7 @@ button:focus-visible {
 .contact-form label {
   margin-top: 3px;
   color: var(--foreground);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 550;
 }
 
@@ -1033,16 +1208,28 @@ button:focus-visible {
   background: var(--surface);
   color: var(--foreground);
   font: inherit;
-  font-size: 11px;
+  font-size: 13px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent-deep);
+  outline: none;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .contact-form input {
-  height: 28px;
+  height: 32px;
   padding: 4px 8px;
 }
 
 .contact-form textarea {
-  min-height: 74px;
+  min-height: 82px;
   padding: 7px 8px;
   resize: vertical;
 }
@@ -1058,20 +1245,20 @@ button:focus-visible {
 .contact-form-footer p {
   margin: 0;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.4;
 }
 
 .contact-submit {
   min-width: 83px;
-  min-height: 27px;
+  min-height: 32px;
   border: 0;
   border-radius: 4px;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
   font: inherit;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 750;
   transition: background-color 150ms ease, transform 150ms ease;
 }
@@ -1079,6 +1266,15 @@ button:focus-visible {
 .contact-submit:hover {
   transform: translateY(-1px);
   background: var(--accent-deep);
+}
+
+.contact-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.contact-submit:disabled:hover {
+  transform: none;
 }
 
 .not-found-page {
@@ -1114,14 +1310,14 @@ button:focus-visible {
 .not-found-page h1 {
   margin: 9px 0 5px;
   color: var(--foreground);
-  font-size: 17px;
+  font-size: 19px;
 }
 
 .not-found-message {
   max-width: 300px;
   margin: 0 0 16px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -1135,7 +1331,7 @@ button:focus-visible {
   border-radius: 5px;
   background: var(--accent-wash);
   color: var(--foreground);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -1165,13 +1361,17 @@ button:focus-visible {
   gap: 4px;
   border-radius: 5px;
   color: var(--muted-strong);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 650;
   text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-.nav-link:hover,
+.nav-link:hover:not(.is-current) {
+  background: var(--surface-soft);
+  color: var(--foreground);
+}
+
 .nav-link.is-current {
   background: var(--accent-wash);
   color: var(--accent-deep);
@@ -1185,12 +1385,6 @@ button:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   clip-path: inset(50%);
-}
-
-@media (min-width: 1250px) {
-  .content-panel {
-    min-height: 650px;
-  }
 }
 
 @media (max-width: 860px) and (min-width: 701px) {
@@ -1225,7 +1419,7 @@ button:focus-visible {
   }
 
   .profile-card h2 {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .social-links {
@@ -1249,11 +1443,15 @@ button:focus-visible {
   }
 
   .profile-detail dd {
-    font-size: 8px;
+    font-size: 10px;
+  }
+
+  .profile-detail dd.profile-email {
+    font-size: 9px;
   }
 
   .content-panel {
-    min-height: min(560px, calc(100svh - 72px));
+    min-height: 0;
     max-height: min(86vh, 830px);
     padding: 16px 18px 22px;
   }
@@ -1267,12 +1465,12 @@ button:focus-visible {
   }
 
   .service-copy h3 {
-    font-size: 8px;
+    font-size: 10px;
     line-height: 1.25;
   }
 
   .service-copy p {
-    font-size: 7px;
+    font-size: 9px;
     line-height: 1.35;
   }
 
@@ -1299,7 +1497,7 @@ button:focus-visible {
 
   .content-panel {
     max-height: none;
-    min-height: 650px;
+    min-height: 0;
   }
 
   .section-nav {
@@ -1376,7 +1574,7 @@ button:focus-visible {
   }
 
   .content-panel {
-    min-height: unset;
+    min-height: 0;
     padding: 22px 18px;
   }
 
@@ -1413,15 +1611,15 @@ button:focus-visible {
   }
 
   .home-page .service-copy h3 {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .home-page .service-copy p {
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .intro-copy {
-    font-size: 12px;
+    font-size: 14px;
   }
 
   .section-nav {
@@ -1429,7 +1627,7 @@ button:focus-visible {
   }
 
   .nav-link {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .portfolio-layout {

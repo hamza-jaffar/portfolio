@@ -25,28 +25,61 @@ export default function InfoSideBar() {
       <div className="social-links" aria-label="Social profiles">
         <a
           href="https://www.linkedin.com/in/hamza-jaffar-0a249834a/"
-          target="__blank"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="LinkedIn"
         >
-          <span className="social-linkedin">in</span>
+          <Image
+            src="/assets/social/linkedin.svg"
+            alt=""
+            width={15}
+            height={15}
+            className="social-icon"
+            unoptimized
+          />
         </a>
-        <a href="https://github.com/hamza-jaffar" aria-label="GitHub">
-          <span className="social-github">GH</span>
+        <a
+          href="https://github.com/hamza-jaffar"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+        >
+          <Image
+            src="/assets/skills/github.svg"
+            alt=""
+            width={15}
+            height={15}
+            className="social-icon"
+            unoptimized
+          />
         </a>
       </div>
 
       <dl className="profile-details">
-        {details.map(({ icon: Icon, label, value }) => (
-          <div className="profile-detail" key={label}>
-            <dt>
-              <span className="detail-icon">
-                <Icon size={15} strokeWidth={2.2} aria-hidden="true" />
-              </span>
-              <span className="sr-only">{label}</span>
-            </dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
+        {details.map(({ icon: Icon, label, value }) => {
+          const [emailName, emailDomain] = value.split("@");
+
+          return (
+            <div className="profile-detail" key={label}>
+              <dt>
+                <span className="detail-icon">
+                  <Icon size={15} strokeWidth={2.2} aria-hidden="true" />
+                </span>
+                <span className="sr-only">{label}</span>
+              </dt>
+              <dd className={label === "Email" ? "profile-email" : undefined}>
+                {label === "Email" && emailDomain ? (
+                  <>
+                    <span>{emailName}</span>
+                    <span>@{emailDomain}</span>
+                  </>
+                ) : (
+                  value
+                )}
+              </dd>
+            </div>
+          );
+        })}
       </dl>
 
       <a

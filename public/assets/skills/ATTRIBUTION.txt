@@ -1,0 +1,10 @@
+Devicon SVGs are from https://github.com/devicons/devicon and are covered by
+the MIT license in LICENSE.devicon.txt.
+
+The Shopify SVG is from https://github.com/simple-icons/simple-icons and is
+covered by CC0 1.0 in LICENSE.simple-icons.md.
+
+The LinkedIn social SVG at ../social/linkedin.svg is from Simple Icons and is
+covered by CC0 1.0 in LICENSE.simple-icons.md.
+
+Brand names and logos remain the property of their respective owners.

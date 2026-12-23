@@ -1,32 +1,32 @@
-import { Code2, Database, Palette, Smartphone } from "lucide-react";
+import { Bot, Code2, Cpu, Database } from "lucide-react";
 
 const services = [
   {
-    title: "Web Front-End Development",
+    title: "Full-Stack Web Development",
     description:
-      "I build responsive, accessible interfaces with React and modern web tools.",
+      "Designing and developing modern, responsive web applications with React, Next.js, Laravel, and other technologies, combining intuitive interfaces with reliable functionality.",
     icon: Code2,
     tone: "blue",
   },
   {
-    title: "UI/UX Designing",
+    title: "Backend & API Development",
     description:
-      "I design clear user journeys and thoughtful interfaces for every screen.",
-    icon: Palette,
+      "Building robust backend systems, RESTful APIs, authentication, database architectures, and business logic using Laravel, NestJS, Express.js, FastAPI, and Spring Boot.",
+    icon: Database,
     tone: "pink",
   },
   {
-    title: "Back-End Development",
+    title: "Software & Systems Development",
     description:
-      "I create reliable APIs and data-driven applications with Node.js.",
-    icon: Database,
+      "Developing standalone software and exploring system-level programming with Rust, focusing on performance, efficient data management, and well-structured architecture.",
+    icon: Cpu,
     tone: "violet",
   },
   {
-    title: "Flutter App Development",
+    title: "AI Integration & Automation",
     description:
-      "I build cross-platform mobile experiences with Flutter and Firebase.",
-    icon: Smartphone,
+      "Integrating AI models and intelligent automation into applications to streamline workflows, enhance functionality, and solve practical problems.",
+    icon: Bot,
     tone: "purple",
   },
 ];
@@ -37,19 +37,31 @@ export default function Home() {
       <h1 className="page-title">About</h1>
       <div className="home-copy">
         <p>
-          I&apos;m a <strong>passionate tech enthusiast</strong> with a deep
-          interest in <strong>web and app development</strong>. I enjoy turning
-          ideas into useful, responsive experiences with clean and thoughtful
-          interfaces.
+          I&apos;m a <strong>Full-Stack Developer</strong> focused on building
+          modern web applications, scalable back-end systems, and intuitive
+          digital experiences. I enjoy transforming ideas into practical
+          solutions through thoughtful architecture and clean, maintainable
+          code.
         </p>
+
         <p>
-          My toolkit spans <strong>Flutter, React, Node.js, Express</strong>,
-          and modern databases. I bring together front-end development and
-          back-end problem solving to build products that work beautifully.
+          My experience spans{" "}
+          <strong>
+            Laravel, React, Next.js, Node.js, NestJS, ExpressJS, Rust.
+          </strong>
+          , along with modern databases, REST APIs, and development tools. I
+          work across the entire development stack, choosing the right
+          technologies to solve problems and build reliable products.
         </p>
+
         <p>
-          I&apos;m always learning, collaborating, and looking for ways to make
-          technology more helpful and accessible.
+          Beyond development, I&apos;m interested in{" "}
+          <strong>
+            system architecture, AI integration, and emerging technologies
+          </strong>
+          . I enjoy exploring how things work under the hood, experimenting with
+          new tools, and continuously challenging myself to build better
+          software.
         </p>
       </div>
 
