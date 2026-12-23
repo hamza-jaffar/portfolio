@@ -6,6 +6,8 @@ type Point = { x: number; y: number };
 
 const BONE_COUNT = 68;
 const BONE_SPACING = 7;
+const POINTER_IDLE_DELAY = 180;
+const POINTER_FOLLOW_OFFSET = 38;
 
 export default function BackgroundSnake() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -38,6 +40,7 @@ export default function BackgroundSnake() {
     let pointerX = headX;
     let pointerY = headY;
     let followingPointer = false;
+    let lastPointerMoveAt = 0;
     let nextWanderAt = 0;
     let frame = 0;
     let styleFrame = 0;
@@ -70,10 +73,15 @@ export default function BackgroundSnake() {
 
     function moveSnake(now: number) {
       if (followingPointer) {
-        const orbitAngle = now * 0.0011;
-        const orbitRadius = 44 + Math.sin(now * 0.0008) * 6;
-        targetX = pointerX + Math.cos(orbitAngle) * orbitRadius;
-        targetY = pointerY + Math.sin(orbitAngle) * orbitRadius * 0.82;
+        if (now - lastPointerMoveAt < POINTER_IDLE_DELAY) {
+          targetX = pointerX;
+          targetY = pointerY + POINTER_FOLLOW_OFFSET;
+        } else {
+          const orbitAngle = now * 0.0011;
+          const orbitRadius = 44 + Math.sin(now * 0.0008) * 6;
+          targetX = pointerX + Math.cos(orbitAngle) * orbitRadius;
+          targetY = pointerY + Math.sin(orbitAngle) * orbitRadius * 0.82;
+        }
       } else if (now >= nextWanderAt) {
         chooseWanderTarget(now);
       }
@@ -367,6 +375,7 @@ export default function BackgroundSnake() {
       followingPointer = true;
       pointerX = event.clientX;
       pointerY = event.clientY;
+      lastPointerMoveAt = performance.now();
     }
 
     function releasePointer() {
