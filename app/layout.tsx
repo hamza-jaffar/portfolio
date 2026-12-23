@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 import ThemeToggle from "./components/theme-toggle";
 import InfoSideBar from "./components/info-side-bar";
 import Content from "./components/content";
@@ -18,8 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Hamza Jaffar | Portfolio",
-  description:
-    "Portfolio of Vishal K. Bhingradiya — full-stack web and Flutter app developer.",
+  description: "Portfolio of Hamza Jaffar, a full-stack web developer.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -31,9 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <div className="site-shell">
           <header className="site-header">
-            <a className="wordmark" href="#about" aria-label="Portfolio home">
+            <Link className="wordmark" href="/" aria-label="Portfolio home">
               PORTFOLIO
-            </a>
+            </Link>
             <ThemeToggle />
           </header>
           <div className="portfolio-layout">

@@ -1,9 +1,10 @@
-import React from 'react'
+import ContactForm from "../components/contact-form";
 
-const page = () => {
+export default function Contact() {
   return (
-    <div>page</div>
-  )
+    <div className="portfolio-page contact-page">
+      <h1 className="page-title">Contact Me</h1>
+      <ContactForm />
+    </div>
+  );
 }
-
-export default page
